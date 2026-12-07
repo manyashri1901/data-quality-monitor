@@ -1,0 +1,26 @@
+﻿# Pipeline settings. Validation rules live separately in rules.yaml.
+seed: 42                      # fixes all randomness so every run gives the same data
+
+paths:
+  raw_xlsx: data/raw/online_retail_II.xlsx          # you download this (not committed)
+  raw_cache: data/raw/online_retail_II.pkl      # faster copy made on first read
+  clean_reference: data/prepared/clean_reference.pkl
+  landing: data/landing       # daily CSV files the pipeline "receives"
+  truth: data/truth           # answer keys for measurement; the pipeline never reads them
+  output: data/output         # silver, quarantine and gold tables (not committed)
+  exports: exports           # small result files for the dashboard (committed)
+
+split:
+  train_fraction: 0.7         # first 70% of trading days = training, last 30% = test
+
+row_errors:
+  rate: 0.03                  # share of rows in each daily file that get one injected error
+  types: [missing_value, duplicate_row, wrong_type, impossible_amount, date_mismatch]
+
+schema_drift_files: 2         # whole daily files where the "Price" column is renamed
+
+unusual_days:                 # injected only into the test period
+  per_type: 2
+  types: [volume_spike, partial_file, price_error, corrupt_file, invoice_merge]
+  min_gap_days: 7             # keep injected days at least a week apart
+  corrupt_file_error_rate: 0.40

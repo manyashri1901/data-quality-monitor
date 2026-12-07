@@ -1,0 +1,15 @@
+date,alert,detail
+2009-12-05,file_on_closed_day,file arrived on a Saturday
+2010-04-02,missing_file,no file on an open Friday
+2010-04-04,missing_file,no file on an open Sunday
+2010-04-05,missing_file,no file on an open Monday
+2010-05-03,missing_file,no file on an open Monday
+2010-05-31,missing_file,no file on an open Monday
+2010-08-30,missing_file,no file on an open Monday
+2011-04-22,missing_file,no file on an open Friday
+2011-04-24,missing_file,no file on an open Sunday
+2011-04-25,missing_file,no file on an open Monday
+2011-04-29,missing_file,no file on an open Friday
+2011-05-02,missing_file,no file on an open Monday
+2011-05-30,missing_file,no file on an open Monday
+2011-08-29,missing_file,no file on an open Monday

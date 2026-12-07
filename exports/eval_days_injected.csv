@@ -1,0 +1,11 @@
+date,kind,zscore_flag,zscore_reason,iforest_flag,iforest_score
+2011-05-18,partial_file,True,rows_received; revenue; avg_order_value; total_quantity,False,-0.589
+2011-06-09,invoice_merge,True,avg_order_value,True,-0.5933
+2011-06-23,price_error,True,revenue; avg_order_value,True,-0.6865
+2011-07-15,corrupt_file,True,reject_share,True,-0.6118
+2011-07-27,volume_spike,True,rows_received; revenue; total_quantity,True,-0.599
+2011-08-23,volume_spike,True,rows_received; revenue; total_quantity,True,-0.6302
+2011-09-04,corrupt_file,True,reject_share,False,-0.5605
+2011-10-20,price_error,True,revenue; avg_order_value,True,-0.6972
+2011-11-28,invoice_merge,True,avg_order_value; reject_share,True,-0.6523
+2011-12-08,partial_file,True,rows_received; total_quantity; reject_share,False,-0.502

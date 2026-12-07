@@ -1,0 +1,32 @@
+# Validation rules. Each rule a row fails adds its name to the row's "reason".
+# A row with no reasons passes; any reason sends it to quarantine.
+
+expected_columns: [Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID, Country]
+                                    # schema_mismatch: wrong columns reject the whole file
+required: [Invoice, StockCode, Quantity, InvoiceDate, Price]   # missing_<column>
+numeric: [Quantity, Price]                                      # not_a_number_<column>
+date_column: InvoiceDate
+date_format: "%Y-%m-%d %H:%M:%S"    # bad_date; date_not_file_day if not on the file's day
+ranges:                             # out_of_range_<column>
+  Price: {min: 0.01, max: 10000}
+  Quantity: {min: -100000, max: 100000}
+invoice_pattern: '^C?\d+$'          # bad_invoice: digits, optional leading C (cancellation)
+# Always on: sign_mismatch (cancellation must have negative quantity, sales positive)
+#            duplicate_row (exact copy of an earlier row in the same file)
+
+anomaly:                            # unusual-day checks on gold daily metrics
+  features: [rows_received, revenue, avg_order_value, total_quantity, reject_share]
+  zscore:
+    same_weekday_window: 8          # compare with the previous 8 same weekdays only
+    min_history: 4                  # need at least 4 earlier same weekdays to score a day
+    threshold: 3.0                  # flag if any feature is more than 3 std devs away
+  isolation_forest:
+    contamination: 0.03             # fixed before seeing test results
+    sensitivity_check: [0.01, 0.05] # reported separately, never used to choose
+    n_estimators: 200
+    random_state: 42
+
+calendar:
+  open_weekday_share: 0.5           # weekday counts as open if it had a file in most training weeks
+                                    # (0.9 was too strict: bank-holiday Mondays put Monday at 0.88)
+  holiday_window: ["12-23", "01-04"]  # no "missing file" alert in this window (month-day)

@@ -1,0 +1,10 @@
+metric,value
+rows_received,1027885.0
+injected_bad_rows,36891.0
+caught,36891.0
+missed,0.0
+good_rows,990994.0
+good_rows_wrongly_flagged,0.0
+precision,1.0
+recall,1.0
+false_positive_rate,0.0

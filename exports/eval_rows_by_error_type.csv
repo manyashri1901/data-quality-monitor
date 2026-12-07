@@ -1,0 +1,7 @@
+error_type,injected,caught,missed,recall
+date_mismatch,6298,6298,0,1.0
+duplicate_row,6385,6385,0,1.0
+impossible_amount,6401,6401,0,1.0
+missing_value,6272,6272,0,1.0
+schema_drift,5239,5239,0,1.0
+wrong_type,6296,6296,0,1.0

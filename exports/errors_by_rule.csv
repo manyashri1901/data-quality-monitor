@@ -1,0 +1,15 @@
+rule,rows
+duplicate_row,6385
+date_not_file_day,6298
+schema_mismatch,5239
+out_of_range_Quantity,3201
+out_of_range_Price,3200
+not_a_number_Quantity,2135
+not_a_number_Price,2082
+bad_date,2079
+missing_InvoiceDate,1303
+missing_Quantity,1287
+missing_Price,1264
+missing_Invoice,1234
+missing_StockCode,1184
+sign_mismatch,78

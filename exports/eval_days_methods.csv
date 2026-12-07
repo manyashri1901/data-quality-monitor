@@ -1,0 +1,5 @@
+method,setting,used,flagged,caught,false_alarms,missed,precision,recall
+Rolling z-score,threshold 3.0,reported,39,10,29,0,0.2564,1.0
+Isolation Forest,contamination 0.03,reported,13,7,6,3,0.5385,0.7
+Isolation Forest,contamination 0.01,sensitivity only,5,2,3,8,0.4,0.2
+Isolation Forest,contamination 0.05,sensitivity only,23,9,14,1,0.3913,0.9

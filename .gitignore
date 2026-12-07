@@ -1,0 +1,41 @@
+# ---- Python environment and caches ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- Secrets (never commit) ----
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# ---- Data: raw downloads and the local Delta lake are large ----
+# Only data/sample/ (a small committed sample) is kept.
+data/*
+!data/sample/
+*.xlsx
+*.zip
+
+# ---- Spark / Delta local artefacts ----
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# ---- Binaries (never committed) ----
+*.exe
+*.dll
+
+# ---- Local cache/temp folder if created inside the repo ----
+.cache/
+tmp/
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

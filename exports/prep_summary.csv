@@ -1,0 +1,10 @@
+step,rows,reason
+raw_rows,1067371,rows in the downloaded file
+exact_duplicates,-34335,identical rows; unclear if real repeats
+non_product_codes,-5980,"postage, fees, manual and bad-debt lines, not product sales"
+zero_or_negative_price,-5928,free items and adjustments
+negative_qty_not_cancelled,0,"stock adjustments, not sales"
+positive_qty_on_cancellation,0,contradictory rows
+clean_rows,1021128,kept as known-good rows
+info_cancellation_rows,17914,"kept; real business events, not errors"
+info_missing_customer_id,226965,"kept; guest buyers, sale is still valid"

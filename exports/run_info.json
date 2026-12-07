@@ -1,0 +1,17 @@
+{
+  "run_finished": "2026-12-07 16:47",
+  "run_seconds": 7,
+  "dataset": "UCI Online Retail II (with injected errors)",
+  "files": 604,
+  "rows_received": 1027885,
+  "rows_quarantined": 36891,
+  "first_test_day": "2011-05-10",
+  "open_weekdays": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sun"
+  ]
+}
